@@ -82,7 +82,11 @@ p{margin:0}
 .job ul{margin:14px 0 0;padding-left:18px}
 .job li{margin:6px 0;max-width:68ch}
 .job li::marker{color:var(--mute)}
-.proj{margin-top:18px}.proj h4{margin:0;font-size:16px;font-weight:500}.proj h4 .when{font-weight:400;margin-left:8px}.proj h4 .when{font-weight:400;margin-left:8px}
+.proj{margin-top:18px}.proj h4{margin:0;font-size:16px;font-weight:500}.proj h4 .when{font-weight:400;margin-left:8px}
+.side{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.logo{display:flex;align-items:center;height:56px;padding:0 14px;background:#fff;border:1px solid var(--line);border-radius:4px}
+.logo img{height:26px;width:auto}
+.logo img[src*=accenture]{height:32px}
 .tag{display:inline-block;margin-left:8px;font-size:13px;padding:1px 8px;border-radius:999px;background:var(--or);color:#0d1a00;vertical-align:2px}
 
 .skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
@@ -91,7 +95,7 @@ p{margin:0}
 .skills ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .skills li{padding:4px 12px;border:1px solid var(--line);border-radius:999px;font-size:15px;background:var(--bg)}
 
-.certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.certs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
 .cert{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:center;padding:20px;background:var(--panel);text-decoration:none;min-height:104px}
 .cert:hover{background:var(--bg)}
 .cert img{width:64px;height:64px;object-fit:contain}
@@ -118,6 +122,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:860px){
   .top{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
   .head,.job{grid-template-columns:minmax(0,1fr)}
+  .side{flex-direction:row;align-items:center;justify-content:space-between}
   .skills{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:600px){
@@ -129,7 +134,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .readout{grid-template-columns:minmax(0,1fr);gap:16px}
   .tick.odd span{display:none}
   .lab small{display:none}
-  .writing,.contact{grid-template-columns:minmax(0,1fr)}
+  .writing,.contact,.certs{grid-template-columns:minmax(0,1fr)}
 }
 @media(prefers-reduced-motion:no-preference){
   .bar{transform-origin:left;animation:grow .9s cubic-bezier(.2,.7,.2,1) both}
