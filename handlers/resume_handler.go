@@ -9,7 +9,7 @@ import (
 
 // DownloadResume handles the resume download with proper headers to force download
 func DownloadResume(c *gin.Context) {
-	resumeURL := "https://storage.googleapis.com/my-resume-for-download/Witchaya_Morakotsriwan_Resume_2026.pdf"
+	resumeURL := "https://storage.googleapis.com/my-resume-for-download/Witchaya_Morakotsriwan_Resume_2027.pdf"
 
 	// Fetch the file from Google Cloud Storage
 	resp, err := http.Get(resumeURL)
@@ -22,7 +22,7 @@ func DownloadResume(c *gin.Context) {
 	// Set headers to force download
 	c.Header("Content-Description", "File Transfer")
 	c.Header("Content-Type", "application/pdf")
-	c.Header("Content-Disposition", "attachment; filename=Witchaya_Morakotsriwan_Resume_2026.pdf")
+	c.Header("Content-Disposition", "attachment; filename=Witchaya_Morakotsriwan_Resume_2027.pdf")
 	c.Header("Content-Transfer-Encoding", "binary")
 	c.Header("Expires", "0")
 	c.Header("Cache-Control", "must-revalidate")
