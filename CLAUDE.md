@@ -18,15 +18,22 @@ There are no automated tests.
 - `main.go` – entry point only (router + `routes.SetupRoutes`). Keep it minimal.
 - `routes/routes.go` – all routes, static dirs (`/static`, `/image`) and `LoadHTMLGlob("templates/*")`.
 - `handlers/` – one handler per file, exported PascalCase names.
-  - `home_handler.go` – `/` renders `index.html`.
+  - `home_handler.go` – `/` renders `index_v2.html`.
   - `resume_handler.go` – `/download-resume` proxies the resume PDF from GCS with download headers; `/sc2` proxies an SC2 hotkeys file.
-- `templates/index.html` – current live single-page site (uses `static/css/styles.css`, `static/js/script.js`).
-- `templates/index_v2.html` + `static/css/v2.css` + `image/v2/` – new design (2027 resume content). **Not wired to any route yet.** To make it live, change `handlers.Home` to render `index_v2.html` (only with the owner's OK).
+- `templates/index.html` – old single-page site (uses `static/css/styles.css`, `static/js/script.js`). No longer served; kept for reference.
+- `templates/index_v2.html` + `static/css/v2.css` + `image/v2/` – current design (2027 resume content), served at `/`.
 - `app.yaml` – App Engine config (runtime `go125`, F1, max 5 instances).
 - `cloudbuild.yaml` – Cloud Build pipeline. `deploy.sh` – manual deploy (reads `.env`).
 - `file/` – the one resume PDF the pipeline uploads. `file/*.pdf` is gitignored, so force-add it.
+- `file/readme_resume.md` is outdated (2026, manual GCS upload). Follow "Updating the resume" below instead.
 
 Frontend is plain HTML/CSS/vanilla JS. No frameworks, no build step.
+
+## Design and content
+
+- Goal: a design that doesn't look AI-generated. v2's style rules (voice, palette, type, layout) are in the comment at the top of `static/css/v2.css`. Follow them and don't add generic gradients, emoji or hype copy.
+- Site content must match the resume PDF in `file/`. Never list NTT Data. Show only the certs that are in the resume (no AWS).
+- The owner writes in Thai, but all site content is in English.
 
 ## Git workflow
 
