@@ -100,6 +100,23 @@ Server will start on `http://localhost:8081`
 
 ## Deployment Instructions
 
+### CI/CD (default)
+
+A Google Cloud Build push trigger on `master` runs `cloudbuild.yaml`. Merging a PR into `master` (or pushing to it) deploys to App Engine automatically. Day-to-day work happens on `feat`/`dev`, then a PR into `master`.
+
+Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `chore:`, `docs:` ...).
+
+### Updating the resume
+
+The Cloud Build pipeline uploads the resume to `gs://my-resume-for-download` itself (it removes old PDFs in the bucket first).
+
+1. Keep exactly one PDF in `file/` (`git rm` the old one).
+2. Force-add the new one, since `file/*.pdf` is gitignored: `git add -f file/<name>.pdf`
+3. Update `resumeURL` and the download filename in `handlers/resume_handler.go` to match.
+4. PR into `master`.
+
+### Manual deploy (deploy.sh)
+
 ### Prerequisites
 
 1. **Install Google Cloud SDK**
