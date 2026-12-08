@@ -86,6 +86,8 @@ p{margin:0}
 .side{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
 .logo{display:flex;align-items:center;height:56px;padding:0 14px;background:#fff;border:1px solid var(--line);border-radius:4px}
 .logo img{height:26px;width:auto}
+#work{background:light-dark(#fff,var(--bg))}
+@media(prefers-color-scheme:light){#work .logo{padding:0;border-color:transparent;background:transparent}}
 .logo img[src*=accenture]{height:32px}
 .tag{display:inline-block;margin-left:8px;font-size:13px;padding:1px 8px;border-radius:999px;background:var(--or);color:#0d1a00;vertical-align:2px}
 
